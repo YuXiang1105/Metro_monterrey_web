@@ -614,7 +614,7 @@ def tiempo_total(nodoA, nodoB, grafo, hora, dia):
               hora.microsecond / 60000000) % mod
 
     sigTren = tiempoSigTren(nodoA, listaparadas[1], dia, hora)
-    duracionParada = grafo.nodes[nodoA][tipoEspera(hora)]
+    duracionParada = grafo.nodes[nodoA][tipoEspera(hora, dia)]
 
     esperaInicial = (sigTren + duracionParada - minuto) % mod
 
@@ -634,7 +634,7 @@ def tiempo_total(nodoA, nodoB, grafo, hora, dia):
             grafo[paradaAnterior][parada]['tiempo']
         )
 
-        espera = tipoEspera(horaActual)
+        espera = tipoEspera(horaActual, dia)
 
         if esTransbordo(paradaAnterior, parada, paradaSiguiente):
 
@@ -650,7 +650,7 @@ def tiempo_total(nodoA, nodoB, grafo, hora, dia):
                 parada, paradaSiguiente, dia, horaActual
             )
 
-            duracionParada = grafo.nodes[parada][tipoEspera(horaActual)]
+            duracionParada = grafo.nodes[parada][tipoEspera(horaActual, dia)]
 
             esperaTransbordo = (
                 sigTren + duracionParada - minuto
@@ -703,48 +703,30 @@ def tiempoSigTren(nodoA, nodoB, dia, hora):
             sentido = 1
         else:
             sentido = -1
-    if hora >= time(7, 0) and hora <= time(9, 0) or hora >= time(16, 0) and hora <= time(18, 0):
-        if sentido==1:
-            if grafousado == L1:
-                inicio = 'TALLERES'
-            elif grafousado == L2:
-                inicio = 'SENDERO'
-            elif grafousado == L3:
-                inicio = 'GRAL. I. ZARAGOZA'
-        else:
-            if grafousado == L1:
-                inicio = 'EXPOSICIÓN'
-            elif grafousado == L2:
-                inicio = 'GRAL. I. ZARAGOZA'
-            elif grafousado == L3:
-                inicio = 'HOSPITAL METROPOLITANO'
-        listaparadas = ruta(inicio, nodoA, grafousado)
-        tiempo = costo_total(inicio, nodoA, grafousado)
-        for parada in listaparadas:
-            tiempo += grafousado.nodes[parada]['esperapunta']
-        tiempo -= grafousado.nodes[nodoA]['esperapunta']
+
+    espera=tipoEspera(hora, dia)
+    if sentido==1:
+        if grafousado == L1:
+            inicio = 'TALLERES'
+        elif grafousado == L2:
+            inicio = 'SENDERO'
+        elif grafousado == L3:
+            inicio = 'GRAL. I. ZARAGOZA'
     else:
-        if sentido==1:
-            if grafousado == L1:
-                inicio = 'TALLERES'
-            elif grafousado == L2:
-                inicio = 'SENDERO'
-            elif grafousado == L3:
-                inicio = 'GRAL. I. ZARAGOZA'
-        else:
-            if grafousado == L1:
+        if grafousado == L1:
                 inicio = 'EXPOSICIÓN'
-            elif grafousado == L2:
+        elif grafousado == L2:
                 inicio = 'GRAL. I. ZARAGOZA'
-            elif grafousado == L3:
-                inicio = 'HOSPITAL METROPOLITANO'
-        listaparadas = ruta(inicio, nodoA, grafousado)
-        tiempo = costo_total(inicio, nodoA, grafousado)
-        for parada in listaparadas:
-            tiempo += grafousado.nodes[parada]['esperanormal']
-        tiempo -= grafousado.nodes[nodoA]['esperanormal']
+        elif grafousado == L3:
+            inicio = 'HOSPITAL METROPOLITANO'
+    listaparadas = ruta(inicio, nodoA, grafousado)
+    tiempo = costo_total(inicio, nodoA, grafousado)
+    for parada in listaparadas:
+        tiempo += grafousado.nodes[parada][espera]
+    tiempo -= grafousado.nodes[nodoA][espera]
     tiempo = tiempo % mod
     return tiempo
+
 #suma tiempos
 def sumarMinutos(hora, minutos):
     return (
@@ -752,12 +734,15 @@ def sumarMinutos(hora, minutos):
         + timedelta(minutes=minutos)
     ).time()
 #devuelve si estamos en hora punta o no
-def tipoEspera(hora):
-    if time(7, 0) <= hora <= time(9, 0) or \
-       time(16, 0) <= hora <= time(18, 0):
-        return 'esperapunta'
-    else:
+def tipoEspera(hora, dia):
+    if dia == "Sábado" or dia == "Domingo":
         return 'esperanormal'
+    else:
+        if time(7, 0) <= hora <= time(9, 0) or \
+            time(16, 0) <= hora <= time(18, 0):
+            return 'esperapunta'
+        else:
+            return 'esperanormal'
 #comprueba si una parada es transbordo en la ruta actual
 def esTransbordo(anterior, actual, siguiente):
     for linea in [L1, L2, L3]:
