@@ -76,41 +76,39 @@
 
                     </form>
 
-
+                    <button id="toggleZoom" class="btn btn-primary">
+                        Desactivar zoom
+                    </button>
                 </div>
             </nav>
 
-            <main role="main" class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4">
-                HAY QUE MOVER LOS BOTONES
-                        <button id="zoomInButton">+</button>
-                        <button id="zoomOutButton">−</button>
-                        <button id="resetButton">Reset</button>
+            <main class="col-md-10 ml-sm-auto px-4">
                 <div id="mapa">
                     <div id="mapa-contenido">
-
-                    <img src="{{ url_for('static', filename='images/mapa_monterrey.png') }}" class="img-fluid"
-                        alt="Foto del mapa de Monterrey"></img>
-                    <!--Punto muñeco-->
-
-
+                        <img src="{{ url_for('static', filename='images/MapaMetroMonterrey.png') }}"
+                             class="img-fluid"
+                             id="foto_monterrey"
+                             alt="Foto del mapa de Monterrey">
+                        <div id="container"></div>
                     </div>
                 </div>
+
                 {% if camino %}
-    <h3>Tu ruta:</h3>
-
-    <p>
-        {% for estacion in camino %}
-            {{ estacion }}
-            {% if not loop.last %}
-                →
-            {% endif %}
-        {% endfor %}
-    </p>
-
-    <p>Tiempo estimado: {{ "%.1f"|format(tiempo) }} minutos</p>
-{% endif %}
+                <h3>Tu ruta:</h3>
+                <p>
+                    {% for estacion in camino %}
+                        {{ estacion }}
+                        {% if not loop.last %}
+                            →
+                        {% endif %}
+                    {% endfor %}
+                </p>
+                <p>Tiempo estimado: {{ "%.1f"|format(tiempo) }} minutos</p>
+                {% endif %}
             </main>
-                <!--JavaScript-->
+        </div>
+    </div>
+    <!--JavaScript-->
 
                 <!--Bootstrap-->
                 <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
@@ -121,16 +119,15 @@
                 <script>
                     feather.replace()
                 </script>
+                
+<script id="camino-data" type="application/json">{{ camino | default([]) | tojson }}</script>
+<script>
+    var camino = JSON.parse(document.getElementById("camino-data").textContent);
+</script>
 
-                <!--panzoom es un framework para hacer zoom en fotos, la documentacion en:https://timmywil.com/panzoom/-->
-                <!--Se usó la demo como inspiración del codigo-->
-                <script src="https://unpkg.com/@panzoom/panzoom/dist/panzoom.min.js"></script>
-
-                <!--mis scripts-->
-                <script src="{{ url_for('static', filename='js/lineas.js') }}"></script>
-                <script src="{{ url_for('static', filename='js/panzoom.js') }}"></script>
-                <script src="{{ url_for('static', filename='js/botones.js') }}"></script>
-                <script src="{{ url_for('static', filename='js/pulsaciones.js') }}"></script>
+                <script src="https://unpkg.com/konva@9/konva.min.js"></script>
+                <script src="{{ url_for('static', filename='js/circulos.js') }}"></script>
+                <script src="{{ url_for('static', filename='js/zoom.js') }}"></script>
 
 </body>
 
