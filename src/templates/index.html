@@ -38,33 +38,18 @@
                         <!--añade un token para evitar CSRF (cross site request forgery), basicamente alguien intentando atacar desde otro lado-->
                         {{ form.hidden_tag() }}
                         <label for="estacionSalida">Estación de salida</label>
+<input id="estacionSalida" name="salida" class="form-control"
+       list="estaciones" placeholder="Selecciona una estación" required>
 
-                        <select id="estacionSalida" name="salida" class="form-control" required>
-                            <option value="" selected disabled>
-                                Selecciona una estación
-                            </option>
+<label for="estacionDestino" class="mt-3">Estación de destino</label>
+<input id="estacionDestino" name="destino" class="form-control"
+       list="estaciones" placeholder="Selecciona una estación" required>
 
-                            {% for estacion in estaciones %}
-                            <option value="{{ estacion }}">
-                                {{ estacion }}
-                            </option>
-                            {% endfor %}
-                        </select>
-                        <label for="estacionDestino" class="mt-3">Estación de destino</label>
-
-                        <select id="estacionDestino" name="destino" class="form-control" required>
-                            <option value="" selected disabled>
-                                Selecciona una estación
-                            </option>
-                            {% for estacion in estaciones %}
-                            <option value="{{ estacion }}">
-                                {{ estacion }}
-                            </option>
-                            {% endfor %}
-                        </select>
-                        {% for error in form.destino.errors %}
-                        <div class="text-danger" role="alert">{{ error }}</div>
-                        {% endfor %}
+<datalist id="estaciones">
+    {% for estacion in estaciones %}
+        <option value="{{ estacion }}">
+    {% endfor %}
+</datalist>
 
                         <label for="hora" class="mt-3">Hora de salida</label>
                         {{ form.hora(class="form-control", id="hora", required=true) }}
