@@ -599,6 +599,8 @@ def costo_total(nodoA, nodoB, grafo):
 
 #devuelve el tiempo total ya teniendo en cuenta las esperas en estaciones y transbordos
 def tiempo_total(nodoA, nodoB, grafo, hora, dia):
+    if nodoA == nodoB:
+        return 0
 
     if dia == "Sábado" or dia == "Domingo":
         mod = 20
@@ -751,3 +753,4 @@ def esTransbordo(anterior, actual, siguiente):
             return False
 
     return True
+

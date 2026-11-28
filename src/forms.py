@@ -1,9 +1,18 @@
-# Archivo para los form de flask, añadimos validación para evitar injection, como ha sido mencionado en el html
 
 from flask_wtf import FlaskForm
-from wtforms import StringField
-from wtforms.validators import DataRequired
+from wtforms import StringField, SelectField, TimeField
+from wtforms.validators import DataRequired, ValidationError
 
+
+def estaciones_distintas(form, field):
+    if form.salida.data and form.salida.data == field.data:
+        raise ValidationError('La estación de salida y destino deben ser diferentes.')
+
+#La validacion de datos es obliatorio sino a veces el usuario manda cosas raras, y es dificil debuffear
 class buscarRutaOptima(FlaskForm):
-    salida = StringField('salida', validators=[DataRequired()])
-    destino = StringField('destino', validators=[DataRequired()])
+    salida = StringField('Salida', validators=[DataRequired()])
+    destino = StringField('Destino',validators=[DataRequired(), estaciones_distintas])
+    #Se usa valor, texto mostrado
+    hora = TimeField('Hora', validators=[DataRequired()])
+    dia = SelectField('Día',choices=[('Lunes', 'Lunes'),('Martes', 'Martes'),('Miércoles', 'Miércoles'),('Jueves', 'Jueves'),
+            ('Viernes', 'Viernes'),('Sábado', 'Sábado'),('Domingo', 'Domingo')],validators=[DataRequired()])

@@ -6,17 +6,23 @@ let salidaAlternar = false;
 //apaño para evitar que se quede en rojo, abajo esta la explicacion
 let partidaAnterior = "";
 let salidaAnterior = "";
+
+function obtenerElementoEstacion(nombre) {
+    return document.getElementById(nombre.toLocaleLowerCase("es-MX"));
+}
+
 setInterval(() => {
     const estacsalida = salida.value;
         //mira si ha puesto algo
     if (!estacsalida) return;
     //un error que me encontre, si cambias justo en rojo se queda en rojo, añado esto para evitar eso
     if (salidaAnterior && salidaAnterior !== estacsalida) {
-    document.getElementById(salidaAnterior).style.backgroundColor = "transparent";
+    const anterior = obtenerElementoEstacion(salidaAnterior);
+    if (anterior) anterior.style.backgroundColor = "transparent";
 }
 salidaAnterior = estacsalida;
     // Busca el div cuyo id coincide con el nombre de la estación
-    const divEstacion = document.getElementById(estacsalida);
+const divEstacion = obtenerElementoEstacion(estacsalida);
     // Si no existe ese div, no hacemos nada
     if (!divEstacion) return;
     // Cambia entre rojo y transparente
@@ -32,12 +38,13 @@ setInterval(() => {
     //mira si ha puesto algo
     if (!estacpartida) return;
     if (partidaAnterior && partidaAnterior !== estacpartida) {
-        document.getElementById(partidaAnterior).style.backgroundColor = "transparent";
+        const anterior = obtenerElementoEstacion(partidaAnterior);
+        if (anterior) anterior.style.backgroundColor = "transparent";
     }
 
     partidaAnterior = estacpartida;
     // Busca el div con ese nombre
-    const divEstacion = document.getElementById(estacpartida);
+    const divEstacion = obtenerElementoEstacion(estacpartida);
     //Si los nombres estan bien esto no seria necesario, pero por sia caso
     if (!divEstacion) return;
     //cambia color

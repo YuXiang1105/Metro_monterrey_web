@@ -13,18 +13,10 @@ linea2.forEach(([nombre, [x, y]]) => {
 linea3.forEach(([nombre, [x, y]]) => {
     botonCoordenadas(nombre, x, y);
 });
- 
-linea4.forEach(([nombre, [x, y]]) => {
-    botonCoordenadas(nombre, x, y);
-});
- 
-linea6.forEach(([nombre, [x, y]]) => {
-    botonCoordenadas(nombre, x, y);
-});
 
 function botonCoordenadas(nombre, coordX, coordY, radio = 9) {
     const estacion = document.createElement("div");
-    estacion.id = nombre;
+    estacion.id = nombre.toLocaleLowerCase("es-MX");
     estacion.title = nombre;
     estacion.style.position = "absolute";
     //coordenadas adaptadas al tamaño del mapa, las coords cambiaban segun el zoom, esto se hizo con IA (no encontre la solucion manualmente), chatgpt especificamente

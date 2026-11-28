@@ -62,6 +62,16 @@
                             </option>
                             {% endfor %}
                         </select>
+                        {% for error in form.destino.errors %}
+                        <div class="text-danger" role="alert">{{ error }}</div>
+                        {% endfor %}
+
+                        <label for="hora" class="mt-3">Hora de salida</label>
+                        {{ form.hora(class="form-control", id="hora", required=true) }}
+
+                        <label for="dia" class="mt-3">Día de salida</label>
+                        {{ form.dia(class="form-control", id="dia", required=true) }}
+
                         <button type="submit" class="btn btn-primary mt-3">Buscar ruta</button>
 
                     </form>
