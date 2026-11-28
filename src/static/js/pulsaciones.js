@@ -25,7 +25,6 @@ salidaAnterior = estacsalida;
     divEstacion.style.backgroundColor = salidaAlternar
         ? "red"
         : "transparent";
-
 }, 500);
 
 setInterval(() => {

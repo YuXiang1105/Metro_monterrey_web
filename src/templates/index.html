@@ -85,6 +85,20 @@
 
                     </div>
                 </div>
+                {% if camino %}
+    <h3>Tu ruta:</h3>
+
+    <p>
+        {% for estacion in camino %}
+            {{ estacion }}
+            {% if not loop.last %}
+                →
+            {% endif %}
+        {% endfor %}
+    </p>
+
+    <p>Tiempo estimado: {{ "%.1f"|format(tiempo) }} minutos</p>
+{% endif %}
             </main>
                 <!--JavaScript-->
 
