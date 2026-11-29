@@ -25,7 +25,10 @@
         </a>
 
         <div class="ml-auto px-4 text-light">
-            <strong>Transporte ecológico</strong>
+            <strong>
+                <i data-feather="wind"></i>
+                Transporte ecológico
+            </strong>
         </div>
 
     </nav>
@@ -34,7 +37,10 @@
         <div class="row">
             <nav class="col-md-2 d-none d-md-block bg-light sidebar">
                 <div class="sidebar-sticky">
-                    <h4>Planifica tu viaje</h4>
+                    <h4>
+                        <i data-feather="navigation"></i>
+                        Planifica tu viaje
+                    </h4>
                     <p>Encuentra tu ruta en metro</p>
                     <form method="POST" class="mt-2">
                         <!--añade un token para evitar CSRF (cross site request forgery), basicamente alguien intentando atacar desde otro lado-->
@@ -111,16 +117,25 @@
                 {% if camino %}
                 <div class="resultado-ruta">
 
-                    <h3>Tu ruta en metro</h3>
+                    <h3>
+                        <i data-feather="map"></i>
+                        Tu ruta en metro
+                    </h3>
                     <div class="datos-ruta">
 
                         <div class="tiempo-ruta">
-                            <p>Tiempo estimado</p>
+                            <p>
+                                <i data-feather="clock"></i>
+                                Tiempo estimado
+                            </p>
                             <strong>{{ "%.1f"|format(tiempo) }}</strong>
                         </div>
                     
                         <div class="numero-estaciones">
-                            <p>Estaciones del recorrido</p>
+                            <p>
+                                <i data-feather="layers"></i>
+                                Estaciones del recorrido
+                            </p>
                             <strong>{{ camino|length}}</strong>
                         </div>  
                     </div>
