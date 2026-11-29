@@ -145,12 +145,12 @@
 }
 
 .estacion-camino {
-    background-color: #DFF3EF;
-    color: #1F5F57;
+    background-color: #EDE9FE;
+    color: #5B21B6;
 }
 
 .estacion-destino {
-    background-color: #D1495B;
+    background-color: #7A1F3D;
     color: white;
 }
 
@@ -188,7 +188,3 @@
     stroke-width: 2;
 }
 
-.unidad {
-    font-size: 16px;
-    font-weight: 500;
-}

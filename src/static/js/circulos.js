@@ -80,8 +80,8 @@ const buscarCirculo = (nombre) =>
 
 //Los circulos empiexan transparentes y los vamos coloreando
 const COLOR_SALIDA = '#013A73';
-const COLOR_CAMINO = '#2A9D8F';
-const COLOR_DESTINO = '#D1495B';
+const COLOR_CAMINO = '#7C3AED';
+const COLOR_DESTINO = '#7A1F3D';
 const pintarSeleccion = () => {
     layer.find('Circle').forEach(c => c.stroke('transparent'));
     circulosCamino.forEach(c => c.stroke(COLOR_CAMINO));
