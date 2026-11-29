@@ -139,6 +139,21 @@
     color: #64748B;
 }
 
+.estacion-salida {
+    background-color: #013A73;
+    color: white;
+}
+
+.estacion-camino {
+    background-color: #DFF3EF;
+    color: #1F5F57;
+}
+
+.estacion-destino {
+    background-color: #D1495B;
+    color: white;
+}
+
 .estacion:first-child,
 .estacion:last-child {
     background-color: #013A73;
@@ -177,3 +192,4 @@
     height: 20px;
     stroke-width: 2;
 }
+
