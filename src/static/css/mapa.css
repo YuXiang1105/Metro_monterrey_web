@@ -139,11 +139,21 @@
     color: #64748B;
 }
 
-.estacion:first-child,
-.estacion:last-child {
+.estacion-salida {
     background-color: #013A73;
     color: white;
 }
+
+.estacion-camino {
+    background-color: #EDE9FE;
+    color: #5B21B6;
+}
+
+.estacion-destino {
+    background-color: #7A1F3D;
+    color: white;
+}
+
 
 .btn-primary:hover {
     background-color: #14548F;
@@ -171,3 +181,10 @@
     width: 26px;
     height: 26px;
 }
+
+#toggleZoom .feather {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+}
+

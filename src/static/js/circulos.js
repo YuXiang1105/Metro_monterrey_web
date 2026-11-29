@@ -85,9 +85,11 @@ const buscarCirculo = (nombre) =>
 //Los circulos empiexan transparentes y los vamos coloreando
 const pintarSeleccion = () => {
     layer.find('Circle').forEach(c => c.stroke('transparent'));
-    circulosCamino.forEach(c => c.stroke('#008cff'));
-    if (circuloSalida) circuloSalida.stroke('#008cff');
-    if (circuloDestino) circuloDestino.stroke('#008cff');
+
+    circulosCamino.forEach(c => c.stroke('#7C3AED'));
+    if (circuloSalida) circuloSalida.stroke('#013A73');
+    if (circuloDestino) circuloDestino.stroke('#7A1F3D');
+
     layer.batchDraw();
 };
 

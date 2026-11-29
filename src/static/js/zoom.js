@@ -3,14 +3,19 @@
 
 const photo = document.getElementById('foto_monterrey');
 let layer;
-let zoomActivo = true;
+let zoomActivo = false;
 
 //Esto no esta en el src del codigo, solamente cambia el contenido del boton y despues dependiendo de si esta activado o no funciona lo de abajo
 //Solo esto es escrito por mi (solo la introduccion de la funcion)
-const toggleZoomButton = document.getElementById('toggleZoom');
+const toggleZoomButton = document.getElementById('toggleZoom')
 toggleZoomButton.addEventListener('click', function () {
   zoomActivo = !zoomActivo;
-  this.textContent = zoomActivo ? 'Desactivar zoom': 'Activar zoom';
+  this.innerHTML = zoomActivo
+  ? '<i data-feather="zoom-out"></i> Desactivar zoom'
+  : '<i data-feather="zoom-in"></i> Activar zoom';
+
+feather.replace();
+
   if (!zoomActivo && layer) {
     layer.scale({ x: 1, y: 1 });
     layer.position({ x: 0, y: 0 });

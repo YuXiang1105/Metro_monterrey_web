@@ -88,7 +88,8 @@
                     </form>
 
                     <button id="toggleZoom" class="btn btn-primary mt-3">
-                        Desactivar zoom
+                        <i data-feather="zoom-in"></i>
+                        Activar zoom
                     </button>
                     <!-- Codigo usado: https://flask-es.readthedocs.io/patterns/flashing/-->
            {% if form.errors %}
@@ -128,7 +129,7 @@
                                 <i data-feather="clock"></i>
                                 Tiempo estimado
                             </p>
-                            <strong>{{ "%.1f"|format(tiempo) }}</strong>
+                            <strong>{{ "%.1f"|format(tiempo) }} <span class="unidad">min</span></strong>
                         </div>
                     
                         <div class="numero-estaciones">
@@ -142,7 +143,14 @@
 
                     <div class="recorrido">
                         {% for estacion in camino %}
-                            <span class="estacion">{{ estacion }}</span>
+                            <span class="
+                                estacion
+                                {% if loop.first %}estacion-salida{% endif %}
+                                {% if not loop.first and not loop.last %}estacion-camino{% endif %}
+                                {% if loop.last %}estacion-destino{% endif %}
+                            ">
+                                {{ estacion }}
+                            </span>
                             {% if not loop.last %}
                                 <span class="flecha">→</span>
                             {% endif %}
