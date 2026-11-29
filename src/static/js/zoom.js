@@ -10,7 +10,12 @@ let zoomActivo = true;
 const toggleZoomButton = document.getElementById('toggleZoom');
 toggleZoomButton.addEventListener('click', function () {
   zoomActivo = !zoomActivo;
-  this.textContent = zoomActivo ? 'Desactivar zoom': 'Activar zoom';
+  this.innerHTML = zoomActivo
+  ? '<i data-feather="zoom-out"></i> Desactivar zoom'
+  : '<i data-feather="zoom-in"></i> Activar zoom';
+
+feather.replace();
+
   if (!zoomActivo && layer) {
     layer.scale({ x: 1, y: 1 });
     layer.position({ x: 0, y: 0 });

@@ -171,3 +171,9 @@
     width: 26px;
     height: 26px;
 }
+
+#toggleZoom .feather {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+}
