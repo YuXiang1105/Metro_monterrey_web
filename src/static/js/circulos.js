@@ -52,10 +52,10 @@ window.addMapCircle = function (stage, layer) {
       name: estacion.nombre,
       x: stage.width() * estacion.x,
       y: stage.height() * estacion.y,
-      radius: 18,
+      radius: stage.width()/85, //para que sea consistente entre monitores
       fill: '',
       stroke: 'transparent',
-      strokeWidth: 5,
+      strokeWidth: stage.width()/320, //para que sea consistente entre monitores
       listening: false,
     }));
   });
@@ -70,12 +70,7 @@ let scaleDownTween;
 let gradientAnimation;
 let gradientTimer;
 
-//pintamos el camino, la salida y el destino
-const COLOR_SALIDA = '#0e65b6';
-const COLOR_DESTINO = '#012341';
-const COLOR_CAMINO = '#013A73';
-
-// Estaciones resaltadas
+//Estaciones q pinto
 let circuloSalida = null;
 let circuloDestino = null;
 let circulosCamino = [];
@@ -86,9 +81,9 @@ const buscarCirculo = (nombre) =>
 //Los circulos empiexan transparentes y los vamos coloreando
 const pintarSeleccion = () => {
     layer.find('Circle').forEach(c => c.stroke('transparent'));
-    circulosCamino.forEach(c => c.stroke(COLOR_CAMINO));
-    if (circuloSalida) circuloSalida.stroke(COLOR_SALIDA);
-    if (circuloDestino) circuloDestino.stroke(COLOR_DESTINO);
+    circulosCamino.forEach(c => c.stroke('#ffffff'));
+    if (circuloSalida) circuloSalida.stroke('#ffffff');
+    if (circuloDestino) circuloDestino.stroke('#ffffff');
     layer.batchDraw();
 };
 
