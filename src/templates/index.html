@@ -143,7 +143,14 @@
 
                     <div class="recorrido">
                         {% for estacion in camino %}
-                            <span class="estacion">{{ estacion }}</span>
+                            <span class="
+                                estacion
+                                {% if loop.first %}estacion-salida{% endif %}
+                                {% if not loop.first and not loop.last %}estacion-camino{% endif %}
+                                {% if loop.last %}estacion-destino{% endif %}
+                            ">
+                                {{ estacion }}
+                            </span>
                             {% if not loop.last %}
                                 <span class="flecha">→</span>
                             {% endif %}
