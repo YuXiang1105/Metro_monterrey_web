@@ -19,3 +19,10 @@
 .navbar {
     background-color: #013A73;
 }
+
+.btn-primary {
+    background-color: #013A73;
+    border-color: #013A73;
+    border-radius: 10px;
+    padding: 8px;
+}
