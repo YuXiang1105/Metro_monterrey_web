@@ -601,75 +601,49 @@ def costo_total(nodoA, nodoB, grafo):
 def tiempo_total(nodoA, nodoB, grafo, hora, dia):
     if nodoA == nodoB:
         return 0
-
     if dia == "Sábado" or dia == "Domingo":
         mod = 20
     else:
         mod = 5
-
     listaparadas = ruta(nodoA, nodoB, grafo)
     tiempoInicial = costo_total(nodoA, nodoB, grafo)
     tiempo = tiempoInicial
 
-    # Calculamos la espera inicial del pasajero
-    minuto = (hora.minute + hora.second / 60 +
-              hora.microsecond / 60000000) % mod
-
+    #calculamos la espera inicial del pasajero
+    minuto = (hora.minute + hora.second / 60 + hora.microsecond / 60000000) % mod
     sigTren = tiempoSigTren(nodoA, listaparadas[1], dia, hora)
     duracionParada = grafo.nodes[nodoA][tipoEspera(hora, dia)]
-
     esperaInicial = (sigTren + duracionParada - minuto) % mod
-
     tiempo += esperaInicial
     horaActual = sumarMinutos(hora, esperaInicial)
 
     for parada in listaparadas[1:-1]:
-
         indice = listaparadas.index(parada)
-
         paradaAnterior = listaparadas[indice - 1]
         paradaSiguiente = listaparadas[indice + 1]
 
-        # El tren llega a la estación
-        horaActual = sumarMinutos(
-            horaActual,
-            grafo[paradaAnterior][parada]['tiempo']
-        )
-
+        #el tren llega a la estación
+        horaActual = sumarMinutos(horaActual, grafo[paradaAnterior][parada]['tiempo'])
         espera = tipoEspera(horaActual, dia)
-
         if esTransbordo(paradaAnterior, parada, paradaSiguiente):
 
-            # Tiempo de cambio de andén
+            #tiempo de cambio de andén
             tiempo += 3
             horaActual = sumarMinutos(horaActual, 3)
+            minuto = (horaActual.minute + horaActual.second / 60 + horaActual.microsecond / 60000000) % mod
 
-            minuto = (horaActual.minute + horaActual.second / 60 +
-                      horaActual.microsecond / 60000000) % mod
-
-            # Calculamos cuándo sale el siguiente tren
-            sigTren = tiempoSigTren(
-                parada, paradaSiguiente, dia, horaActual
-            )
-
+            #calculamos cuándo sale el siguiente tren
+            sigTren = tiempoSigTren(parada, paradaSiguiente, dia, horaActual)
             duracionParada = grafo.nodes[parada][tipoEspera(horaActual, dia)]
-
-            esperaTransbordo = (
-                sigTren + duracionParada - minuto
-            ) % mod
-
+            esperaTransbordo = (sigTren + duracionParada - minuto) % mod
             tiempo += esperaTransbordo
             horaActual = sumarMinutos(horaActual, esperaTransbordo)
 
         else:
 
-            # Tiempo que permanece el tren en la estación
+            #tiempo que permanece el tren en la estación
             tiempo += grafo.nodes[parada][espera]
-
-            horaActual = sumarMinutos(
-                horaActual,
-                grafo.nodes[parada][espera]
-            )
+            horaActual = sumarMinutos(horaActual,grafo.nodes[parada][espera])
 
     return tiempo
     
