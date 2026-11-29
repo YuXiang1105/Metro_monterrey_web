@@ -18,7 +18,7 @@
 </head>
 
 <body>
-    <nav class="navbar navbar-dark sticky-top flex-md-nowrap p-0 shadow">
+    <nav class="navbar navbar-dark sticky-top flex-md-nowrap shadow">
 
         <a class="navbar-brand col-sm-3 col-md-2 mr-0 px-3" href="/">
             Metro Monterrey
@@ -34,7 +34,9 @@
         <div class="row">
             <nav class="col-md-2 d-none d-md-block bg-light sidebar">
                 <div class="sidebar-sticky">
-                    <form method="POST" class="mt-5">
+                    <h4>Planifica tu viaje</h4>
+                    <p>Encuentra tu ruta en metro</p>
+                    <form method="POST" class="mt-2">
                         <!--añade un token para evitar CSRF (cross site request forgery), basicamente alguien intentando atacar desde otro lado-->
                         {{ form.hidden_tag() }}
                         <label for="estacionSalida">Estación de salida</label>
