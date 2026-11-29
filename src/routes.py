@@ -29,16 +29,15 @@ def main_route():
     camino = None
     tiempo = None
 
-    form.salida.data = nombre_oficial(form.salida.data)
-    form.destino.data = nombre_oficial(form.destino.data)
-
+    salida = None
+    destino = None
     if form.validate_on_submit():
-        salida = form.salida.data
-        destino = form.destino.data
+        salida = nombre_oficial(form.salida.data)
+        destino = nombre_oficial(form.destino.data)
         hora = form.hora.data
         dia = form.dia.data
         # Ejecutamos el algoritmo
         camino = ruta(salida, destino, G)
         tiempo = tiempo_total(salida, destino, G, hora, dia)
 
-    return render_template('index.html', estaciones = ESTACIONES, form = form,camino=camino, tiempo=tiempo)
+    return render_template('index.html', estaciones = ESTACIONES, form = form,camino=camino, tiempo=tiempo, salida = salida, destino = destino)

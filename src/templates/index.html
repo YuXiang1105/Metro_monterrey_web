@@ -50,7 +50,8 @@
                             Estación de salida
                         </label>
 <input id="estacionSalida" name="salida" class="form-control"
-       list="estaciones" placeholder="Selecciona una estación" required>
+       list="estaciones" placeholder="Selecciona una estación"
+       value="{{ salida if salida is not none else '' }}" required>
 
 <label for="estacionDestino" class="mt-3">
     <i data-feather="flag"></i>
@@ -58,7 +59,8 @@
 </label>
 
 <input id="estacionDestino" name="destino" class="form-control"
-       list="estaciones" placeholder="Selecciona una estación" required>
+       list="estaciones" placeholder="Selecciona una estación"
+       value="{{ destino if destino is not none else '' }}" required>
 
 <datalist id="estaciones">
     {% for estacion in estaciones %}
