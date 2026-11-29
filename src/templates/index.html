@@ -25,7 +25,10 @@
         </a>
 
         <div class="ml-auto px-4 text-light">
-            <strong>Transporte ecológico</strong>
+            <strong>
+                <i data-feather="wind"></i>
+                Transporte ecológico
+            </strong>
         </div>
 
     </nav>
@@ -34,16 +37,26 @@
         <div class="row">
             <nav class="col-md-2 d-none d-md-block bg-light sidebar">
                 <div class="sidebar-sticky">
-                    <h4>Planifica tu viaje</h4>
+                    <h4>
+                        <i data-feather="navigation"></i>
+                        Planifica tu viaje
+                    </h4>
                     <p>Encuentra tu ruta en metro</p>
                     <form method="POST" class="mt-2">
                         <!--añade un token para evitar CSRF (cross site request forgery), basicamente alguien intentando atacar desde otro lado-->
                         {{ form.hidden_tag() }}
-                        <label for="estacionSalida">Estación de salida</label>
+                        <label for="estacionSalida">
+                            <i data-feather="map-pin"></i>
+                            Estación de salida
+                        </label>
 <input id="estacionSalida" name="salida" class="form-control"
        list="estaciones" placeholder="Selecciona una estación" required>
 
-<label for="estacionDestino" class="mt-3">Estación de destino</label>
+<label for="estacionDestino" class="mt-3">
+    <i data-feather="flag"></i>
+    Estación de destino
+</label>
+
 <input id="estacionDestino" name="destino" class="form-control"
        list="estaciones" placeholder="Selecciona una estación" required>
 
@@ -53,13 +66,24 @@
     {% endfor %}
 </datalist>
 
-                        <label for="hora" class="mt-3">Hora de salida</label>
+                        <label for="hora" class="mt-3">
+                            <i data-feather="clock"></i>
+                            Hora de salida
+                        </label>
+
                         {{ form.hora(class="form-control", id="hora", required=true) }}
 
-                        <label for="dia" class="mt-3">Día de salida</label>
+                        <label for="dia" class="mt-3">
+                            <i data-feather="calendar"></i>
+                            Día de salida
+                        </label>
+
                         {{ form.dia(class="form-control", id="dia", required=true) }}
 
-                        <button type="submit" class="btn btn-primary mt-3">Buscar ruta</button>
+                        <button type="submit" class="btn btn-primary mt-3">
+                            <i data-feather="search"></i>
+                                Buscar ruta
+                        </button>
 
                     </form>
 
@@ -93,16 +117,25 @@
                 {% if camino %}
                 <div class="resultado-ruta">
 
-                    <h3>Tu ruta en metro</h3>
+                    <h3>
+                        <i data-feather="map"></i>
+                        Tu ruta en metro
+                    </h3>
                     <div class="datos-ruta">
 
                         <div class="tiempo-ruta">
-                            <p>Tiempo estimado</p>
+                            <p>
+                                <i data-feather="clock"></i>
+                                Tiempo estimado
+                            </p>
                             <strong>{{ "%.1f"|format(tiempo) }}</strong>
                         </div>
                     
                         <div class="numero-estaciones">
-                            <p>Estaciones del recorrido</p>
+                            <p>
+                                <i data-feather="layers"></i>
+                                Estaciones del recorrido
+                            </p>
                             <strong>{{ camino|length}}</strong>
                         </div>  
                     </div>
