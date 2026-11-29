@@ -84,7 +84,7 @@ const stopAnimation = () => {
         circle.scaleX(1);
         circle.scaleY(1);
         circle.fillLinearGradientColorStops([]);
-        circle.fill('');
+        circle.fill(''); //he quitado el color, se bugueaba
     }
 };
 

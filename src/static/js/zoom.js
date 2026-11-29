@@ -6,7 +6,7 @@ let layer;
 let zoomActivo = true;
 
 //Esto no esta en el src del codigo, solamente cambia el contenido del boton y despues dependiendo de si esta activado o no funciona lo de abajo
-//Solo esto es escrito por mi
+//Solo esto es escrito por mi (solo la introduccion de la funcion)
 const toggleZoomButton = document.getElementById('toggleZoom');
 toggleZoomButton.addEventListener('click', function () {
   zoomActivo = !zoomActivo;

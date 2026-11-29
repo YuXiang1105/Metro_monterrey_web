@@ -8,7 +8,7 @@ main = Blueprint("main", __name__)
 
 
 @main.route("/", methods=["GET", "POST"])
-def hello_world():
+def main_route():
     #importamos el form de su respectivo archivo, se pasa al render template y después, tras obtener los datos, hacemos el algoritmo
     form =  buscarRutaOptima()
     #Para que no se imprima en el frontend ni son existe
