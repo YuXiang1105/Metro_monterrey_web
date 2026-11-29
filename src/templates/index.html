@@ -66,6 +66,16 @@
                     <button id="toggleZoom" class="btn btn-primary mt-3">
                         Desactivar zoom
                     </button>
+                    <!-- Codigo usado: https://flask-es.readthedocs.io/patterns/flashing/-->
+           {% if form.errors %}
+    {% for campo, errores in form.errors.items() %}
+        {% for error in errores %}
+            <div class="alert alert-danger" role="alert">
+                {{ error }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+{% endif %}
                 </div>
             </nav>
 
