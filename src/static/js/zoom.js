@@ -3,7 +3,7 @@
 
 const photo = document.getElementById('foto_monterrey');
 let layer;
-let zoomActivo = true;
+let zoomActivo = false;
 
 //Esto no esta en el src del codigo, solamente cambia el contenido del boton y despues dependiendo de si esta activado o no funciona lo de abajo
 //Solo esto es escrito por mi (solo la introduccion de la funcion)
