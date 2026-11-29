@@ -75,15 +75,19 @@ let circuloSalida = null;
 let circuloDestino = null;
 let circulosCamino = [];
 
+    // sin tildes y todo uppercase (igual que formateado() en routes.py)
+const sinTildes = (texto) =>
+    texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase();
+
 const buscarCirculo = (nombre) =>
-    nombre ? (layer.findOne(node => node.name() === nombre) || null) : null;
+    nombre ? (layer.findOne(node => node.name() && sinTildes(node.name()) === sinTildes(nombre)) || null) : null;
 
 //Los circulos empiexan transparentes y los vamos coloreando
 const pintarSeleccion = () => {
     layer.find('Circle').forEach(c => c.stroke('transparent'));
-    circulosCamino.forEach(c => c.stroke('#ffffff'));
-    if (circuloSalida) circuloSalida.stroke('#ffffff');
-    if (circuloDestino) circuloDestino.stroke('#ffffff');
+    circulosCamino.forEach(c => c.stroke('#008cff'));
+    if (circuloSalida) circuloSalida.stroke('#008cff');
+    if (circuloDestino) circuloDestino.stroke('#008cff');
     layer.batchDraw();
 };
 
