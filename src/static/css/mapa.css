@@ -154,3 +154,10 @@
 #toggleZoom:hover {
     background-color: #EAF1F8;
 }
+
+.feather {
+    width: 18px;
+    height: 18px;
+    margin-right: 5px;
+    vertical-align: middle;
+}
