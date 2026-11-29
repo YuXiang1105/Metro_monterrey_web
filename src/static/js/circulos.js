@@ -54,7 +54,7 @@ window.addMapCircle = function (stage, layer) {
       y: stage.height() * estacion.y,
       radius: 18,
       fill: '',
-      stroke: 'black',
+      stroke: 'transparent',
       strokeWidth: 5,
       listening: false,
     }));
@@ -69,6 +69,28 @@ let scaleUpTween;
 let scaleDownTween;
 let gradientAnimation;
 let gradientTimer;
+
+//pintamos el camino, la salida y el destino
+const COLOR_SALIDA = '#0e65b6';
+const COLOR_DESTINO = '#012341';
+const COLOR_CAMINO = '#013A73';
+
+// Estaciones resaltadas
+let circuloSalida = null;
+let circuloDestino = null;
+let circulosCamino = [];
+
+const buscarCirculo = (nombre) =>
+    nombre ? (layer.findOne(node => node.name() === nombre) || null) : null;
+
+//Los circulos empiexan transparentes y los vamos coloreando
+const pintarSeleccion = () => {
+    layer.find('Circle').forEach(c => c.stroke('transparent'));
+    circulosCamino.forEach(c => c.stroke(COLOR_CAMINO));
+    if (circuloSalida) circuloSalida.stroke(COLOR_SALIDA);
+    if (circuloDestino) circuloDestino.stroke(COLOR_DESTINO);
+    layer.batchDraw();
+};
 
 const stopAnimation = () => {
     scaleUpTween?.destroy();
@@ -147,18 +169,13 @@ window.animarEstacion = (nuevoCirculo) => {
     }, 2000);
 };
 
-document.getElementById('estacionDestino').addEventListener('input', function () {
-    const nombre = this.value.trim().toUpperCase();
+const alCambiarEstacion = (tipo) => function () {
+    const circulo = buscarCirculo(this.value.trim().toUpperCase());
 
-    if (!nombre) {
-        stopAnimation();
-        circle = null;
-        return;
-    }
+    if (tipo === 'salida') circuloSalida = circulo;
+    else circuloDestino = circulo;
 
-    const circulo = layer.findOne(
-        node => node.name() === nombre
-    );
+    pintarSeleccion();
 
     if (circulo) {
         animarEstacion(circulo);
@@ -166,34 +183,23 @@ document.getElementById('estacionDestino').addEventListener('input', function ()
         stopAnimation();
         circle = null;
     }
-});
+};
 
-document.getElementById('estacionSalida').addEventListener('input', function () {
-    const nombre = this.value.trim().toUpperCase();
-
-    if (!nombre) {
-        stopAnimation();
-        circle = null;
-        return;
-    }
-
-    const circulo = layer.findOne(
-        node => node.name() === nombre
-    );
-
-    if (circulo) {
-        animarEstacion(circulo);
-    } else {
-        stopAnimation();
-        circle = null;
-    }
-});
+document.getElementById('estacionSalida').addEventListener('input', alCambiarEstacion('salida'));
+document.getElementById('estacionDestino').addEventListener('input', alCambiarEstacion('destino'));
   
   
   //Dibujamos el comaino
   //Codigo basado en el de arriba y en: https://konvajs.org/docs/animations/Moving.html
   window.animarTren = function (stage, layer, camino) {
     if (camino.length < 2) return;
+
+    //colorearmos el caminito
+    circulosCamino = camino.map(buscarCirculo).filter(c => c);
+    circuloSalida = buscarCirculo(camino[0]);
+    circuloDestino = buscarCirculo(camino[camino.length - 1]);
+    pintarSeleccion();
+
 
    //dibujamos el tren tomas
     const imagenTren = new Image();
