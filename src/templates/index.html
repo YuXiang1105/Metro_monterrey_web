@@ -81,17 +81,34 @@
                 </div>
 
                 {% if camino %}
-                <h3>Tu ruta:</h3>
-                <p>
-                    {% for estacion in camino %}
-                        {{ estacion }}
-                        {% if not loop.last %}
-                            →
-                        {% endif %}
-                    {% endfor %}
-                </p>
-                <p>Tiempo estimado: {{ "%.1f"|format(tiempo) }} minutos</p>
+                <div class="resultado-ruta">
+
+                    <h3>Tu ruta en metro</h3>
+                    <div class="datos-ruta">
+
+                        <div class="tiempo-ruta">
+                            <p>Tiempo estimado</p>
+                            <strong>{{ "%.1f"|format(tiempo) }}</strong>
+                        </div>
+                    
+                        <div class="numero-estaciones">
+                            <p>Estaciones del recorrido</p>
+                            <strong>{{ camino|length}}</strong>
+                        </div>  
+                    </div>
+
+                    <div class="recorrido">
+                        {% for estacion in camino %}
+                            <span class="estacion">{{ estacion }}</span>
+                            {% if not loop.last %}
+                                <span class="flecha">→</span>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                </div>
                 {% endif %}
+                
             </main>
         </div>
     </div>
