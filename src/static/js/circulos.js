@@ -195,16 +195,26 @@ document.getElementById('estacionSalida').addEventListener('input', function () 
   window.animarTren = function (stage, layer, camino) {
     if (camino.length < 2) return;
 
-    //dibujamos el circulo
-    const tren = new Konva.Circle({
+   //dibujamos el tren tomas
+    const imagenTren = new Image();
+    imagenTren.onload = () => layer.batchDraw(); // redibuja cuando termine de cargar
+    imagenTren.src = '/static/images/tren tomas.png';
+
+    const ANCHO_TREN = 35;
+    const ALTO_TREN = 35;
+
+    const tren = new Konva.Image({
+      image: imagenTren,
       x: 0,
       y: 0,
-      radius: 12,
-      fill: 'blue',
-      stroke: 'black',
-      strokeWidth: 2,
+      width: ANCHO_TREN,
+      height: ALTO_TREN,
+      offsetX: ANCHO_TREN / 2,
+      offsetY: ALTO_TREN / 2,
     });
     layer.add(tren);
+
+
     let j = 0;
     let primer_EStacion = null;
 
