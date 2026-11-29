@@ -78,3 +78,68 @@
     font-size: 24px;
     font-weight: bold;
 }
+
+.resultado-ruta {
+    background-color: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.resultado-ruta h3 {
+    color: #013A73;
+    font-weight: bold;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.datos-ruta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.tiempo-ruta,
+.numero-estaciones {
+    background-color: #EAF1F8;
+    border-radius: 10px;
+    padding: 15px 25px;
+    color: #013A73;
+}
+
+.datos-ruta p {
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.datos-ruta strong {
+    font-size: 28px;
+}
+
+.recorrido {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.estacion {
+    background-color: #EAF1F8;
+    color: #013A73;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.flecha {
+    color: #64748B;
+}
+
+.estacion:first-child,
+.estacion:last-child {
+    background-color: #013A73;
+    color: white;
+}
