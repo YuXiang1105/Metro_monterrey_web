@@ -6,6 +6,8 @@ from datetime import date, time, timedelta, datetime
 #la misma estacion de origen y destino, para ahorrarnos tener que tener en cuenta estos casos en el algoritmo
 
 vel=500 #m/min velocidad promedio del metro, según internet
+finSem=12
+laboral=4
 
 #creamos grafos individuales para cada linea (nos serviran para calcular el tiempo de pasada de los trenes por cada estacion) y un grafo general de toda la red de metro
 G = nx.Graph()
@@ -602,9 +604,9 @@ def tiempo_total(nodoA, nodoB, grafo, hora, dia):
     if nodoA == nodoB:
         return 0
     if dia == "Sábado" or dia == "Domingo":
-        mod = 20
+        mod = finSem
     else:
-        mod = 5
+        mod = laboral
     listaparadas = ruta(nodoA, nodoB, grafo)
     tiempoInicial = costo_total(nodoA, nodoB, grafo)
     tiempo = tiempoInicial
@@ -652,9 +654,9 @@ def tiempo_total(nodoA, nodoB, grafo, hora, dia):
 #devuelve el minuto de cada intervalo de 5 o 20 minutos dependiendo del dia en el que va a llegar el proximo tren a la estacion de origen
 def tiempoSigTren(nodoA, nodoB, dia, hora):
     if dia == "Sábado" or dia == "Domingo":
-        mod=20
+        mod=finSem
     else:
-        mod=5
+        mod=laboral
     if nodoA in L1 and nodoB in L1:
         origen = L1.nodes[nodoA]['id']
         destino = L1.nodes[nodoB]['id']
@@ -714,8 +716,8 @@ def tipoEspera(hora, dia):
     if dia == "Sábado" or dia == "Domingo":
         return 'esperanormal'
     else:
-        if time(7, 0) <= hora <= time(9, 0) or \
-            time(16, 0) <= hora <= time(18, 0):
+        if time(6, 0) <= hora <= time(9, 30) or \
+            time(17, 0) <= hora <= time(21, 0):
             return 'esperapunta'
         else:
             return 'esperanormal'

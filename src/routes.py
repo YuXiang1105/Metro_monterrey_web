@@ -19,19 +19,10 @@ def main_route():
         #En el grafo estan en mayuscula
         salida = form.salida.data.upper()
         destino = form.destino.data.upper()
-
         hora = form.hora.data
         dia = form.dia.data
-
         # Ejecutamos el algoritmo
         camino = ruta(salida, destino, G)
         tiempo = tiempo_total(salida, destino, G, hora, dia)
-
-
-
-        #Debugging line, borrar luego
-        print(f"EXITO, VA DE {salida} a {destino}") 
-        #Aqui deberia ir el algoritmo, preferiblemente en una función escrita en otra clase fuera de esta misma
-
 
     return render_template('index.html', estaciones = ESTACIONES, form = form,camino=camino, tiempo=tiempo)
