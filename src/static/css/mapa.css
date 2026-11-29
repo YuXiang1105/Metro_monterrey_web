@@ -36,6 +36,7 @@
     border-radius: 10px;
     padding: 8px;
     width: 100%;
+    transition: background-color 0.2s, box-shadow 0.2s;
 }
 
 .sidebar-sticky {
@@ -142,4 +143,14 @@
 .estacion:last-child {
     background-color: #013A73;
     color: white;
+}
+
+.btn-primary:hover {
+    background-color: #14548F;
+    border-color: #14548F;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+#toggleZoom:hover {
+    background-color: #EAF1F8;
 }
