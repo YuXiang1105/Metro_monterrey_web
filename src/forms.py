@@ -6,9 +6,8 @@ from datetime import time
 from .utils.algoritmo import G
 
 def estaciones_distintas(form, field):
-    if form.salida.data and form.salida.data == field.data:
+    if form.salida.data and form.salida.data.upper() == field.data.upper():
         raise ValidationError('La estación de salida y destino deben ser diferentes.')
-
 
 def estacion_salida_no_valida(form, field):
     if form.salida.data.upper() not in G:

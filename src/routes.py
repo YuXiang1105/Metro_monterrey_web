@@ -5,21 +5,7 @@ from flask import Blueprint, render_template
 #Los usa el tiempo
 from .utils.algoritmo import G, ruta, tiempo_total
 main = Blueprint("main", __name__)
-import unicodedata #libreria para solucionar las tildes
 
-def formateado(texto):
-    #sin tildes y todo uppercase
-    texto = unicodedata.normalize('NFD', texto.strip().upper())
-    return ''.join(c for c in texto if unicodedata.category(c) != 'Mn')
-
-def nombre_oficial(texto):
-    #compara el nombre para que no importen las tildes
-    if not texto:
-        return texto
-    for estacion in G:
-        if formateado(estacion) == formateado(texto):
-            return estacion
-    return texto
 
 @main.route("/", methods=["GET", "POST"])
 def main_route():
@@ -28,12 +14,14 @@ def main_route():
     #Para que no se imprima en el frontend ni son existe
     camino = None
     tiempo = None
-
+    #Se pone a none ya que el front puede diferenciar entre None o un valor, si hay valor, la salid y destino anteriores salen
+    #en la seleccion al pulsar el boton
     salida = None
     destino = None
     if form.validate_on_submit():
-        salida = nombre_oficial(form.salida.data)
-        destino = nombre_oficial(form.destino.data)
+        #recibimos una solucitud form(en html) y ponemos las estaciones en mayuscula
+        salida = form.salida.data.upper()
+        destino = form.destino.data.upper()
         hora = form.hora.data
         dia = form.dia.data
         # Ejecutamos el algoritmo
